@@ -31,11 +31,20 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
+```
+ admin.py
 
+from django.contrib import admin from .models import Employee,EmployeeAdmin admin.site.register(Employee,EmployeeAdmin)
 
+models.py
 
+from django.db import models from django.contrib import admin
+
+class Employee(models.Model): eid=models.CharField(max_length=20,help_text="Employee ID") name=models.CharField(max_length=20) salary=models.IntegerField() age=models.IntegerField() email=models.EmailField() class EmployeeAdmin(admin.ModelAdmin): list_display=('eid','name','salary','age','email')
+```
 ## OUTPUT
 
+<img width="1917" height="1198" alt="Screenshot 2026-11-29 185206" src="https://github.com/user-attachments/assets/1492aff0-34ac-4af4-9183-e6a69a40064a" />
 
 
 ## RESULT
